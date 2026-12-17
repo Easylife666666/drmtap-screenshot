@@ -1,0 +1,101 @@
+.TH DRMTAP-SCREENSHOT 1 "2026-12-17" "drmtap-screenshot 0.1.0" "User Commands"
+.SH NAME
+drmtap-screenshot \- capture one display frame as a PPM image
+.SH SYNOPSIS
+.B drmtap-screenshot
+.RI [ OPTIONS ]
+.RI [ DEVICE ]
+.SH DESCRIPTION
+.B drmtap-screenshot
+opens a capture context with
+.BR libdrmtap (3),
+grabs one frame from the active display using the mapped capture path, and
+writes a binary PPM (P6) image to standard output.
+.PP
+Diagnostics, verbose library messages, and errors are written to standard
+error. Standard output contains only the PPM image when the capture succeeds.
+The process exits after one frame.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Show usage information and exit.
+.TP
+.BR \-V ", " \-\-version
+Show the program version and the linked libdrmtap version, then exit.
+.TP
+.BR \-v ", " \-\-verbose
+Enable libdrmtap debug logging on standard error.
+.SH ARGUMENTS
+.TP
+.I DEVICE
+Optional DRM device path, for example
+.IR /dev/dri/card0 .
+Without this argument, libdrmtap selects the first device with an active
+display. At most one DEVICE argument is accepted.
+.SH OUTPUT
+The output is a binary PPM image:
+.PP
+.RS
+.nf
+P6
+<width> <height>
+255
+<RGB bytes>
+.fi
+.RE
+.PP
+The frame is written in its actual pixel dimensions. The width and height can
+be read from the PPM header. The following 32-bit DRM formats are supported:
+XRGB8888, ARGB8888, XBGR8888, ABGR8888, RGBX8888, BGRX8888, RGBA8888, and
+BGRA8888. Unsupported formats are reported as an error instead of being
+written with incorrect colours.
+.SH EXIT STATUS
+.TP
+.B 0
+The frame was captured and written successfully.
+.TP
+.B 1
+Capture or output failed.
+.TP
+.B 2
+The command line was invalid.
+.SH EXAMPLES
+Capture the active display:
+.PP
+.RS
+.nf
+drmtap-screenshot > shot.ppm
+.fi
+.RE
+.PP
+Convert the result with FFmpeg:
+.PP
+.RS
+.nf
+ffmpeg \-hide_banner \-loglevel error \-i shot.ppm shot.png
+.fi
+.RE
+.PP
+Capture a specific DRM device:
+.PP
+.RS
+.nf
+drmtap-screenshot /dev/dri/card0 > shot.ppm
+.fi
+.RE
+.SH ENVIRONMENT
+.TP
+.B DRMTAP_DEBUG
+When set to
+.BR 1 ,
+libdrmtap also enables its debug logging to standard error.
+.SH NOTES
+.B drmtap-screenshot
+does not draw a crosshair, crop a region, encode PNG, or synthesize input.
+Those operations belong to the consuming application or companion plugin.
+.PP
+The libdrmtap helper must be installed and executable by the calling user.
+See the installed README for the required group and file-capability setup.
+.SH SEE ALSO
+.BR libdrmtap (3),
+.BR ffmpeg (1)
