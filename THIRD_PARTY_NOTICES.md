@@ -37,14 +37,3 @@ required by that license.
 
 This repository invokes ffmpeg as a separate program when the user or a
 companion plugin chooses to do so. It does not link against or include FFmpeg.
-
-## ydotool
-
-- Project: <https://github.com/ReimuNotMoe/ydotool>
-- License: AGPL-3.0
-- Role: not used by `drmtap-screenshot`. The planned DSH Wayland desktop-use
-  plugin uses a separately installed ydotool for keyboard and mouse input.
-
-ydotool is not included or modified by this repository. If you modify and
-distribute ydotool, or distribute a combined work in a way that the AGPL
-covers, review its license and source-availability obligations.

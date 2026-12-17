@@ -6,9 +6,10 @@ A small command-line utility that captures one frame of the active display
 through [libdrmtap](https://github.com/fxd0h/libdrmtap) and writes it as a
 binary PPM (P6) image to standard output.
 
-It is intended for scripts and as the screen-capture backend for the planned
-DSH Wayland desktop-use plugin. The PPM output can be converted to PNG,
-cropped, or annotated by FFmpeg on the consuming side.
+It is intended for scripts and as the screen-capture backend for the companion
+[DSH Wayland desktop-use](https://github.com/Easylife666666/dsh-wayland-desktop-use)
+plugin. The PPM output can be converted to PNG, cropped, or annotated by FFmpeg
+on the consuming side.
 
 The CLI does not include libdrmtap, configure the libdrmtap helper, capture a
 region, draw preview crosshairs, encode PNG, or inject input.
@@ -45,9 +46,10 @@ sudo apt install build-essential cmake pkg-config
 ### FFmpeg
 
 FFmpeg is **not** a build or runtime dependency of `drmtap-screenshot` itself.
-It is required by the companion DSH Wayland plugin for PNG conversion, crops,
-and preview composition, and it is also the recommended way to use the PPM
-output by hand:
+It is required by the companion
+[DSH Wayland desktop-use](https://github.com/Easylife666666/dsh-wayland-desktop-use)
+plugin for PNG conversion, crops, and preview composition, and it is also the
+recommended way to use the PPM output by hand:
 
 ```bash
 ffmpeg -hide_banner -loglevel error -i shot.ppm shot.png
@@ -182,14 +184,15 @@ start a daemon.
 
 ## Related components
 
-The planned DSH Wayland desktop-use plugin is expected to use this command for
-screenshots and previews, plus a separately installed FFmpeg and ydotool for
-image conversion and input. Those components are not part of this repository.
+The companion
+[DSH Wayland desktop-use](https://github.com/Easylife666666/dsh-wayland-desktop-use)
+plugin uses this command for screenshots and previews. Its README covers the
+plugin's additional runtime tools and setup.
 
 ## License
 
 This repository is MIT-licensed. See [LICENSE](LICENSE).
 
 Third-party components are installed separately and are not vendored here;
-see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for libdrmtap, FFmpeg,
-and ydotool licensing notes.
+see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for libdrmtap and FFmpeg
+licensing notes.

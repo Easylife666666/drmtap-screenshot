@@ -5,8 +5,9 @@
 一个很小的命令行工具：通过 [libdrmtap](https://github.com/fxd0h/libdrmtap)
 抓取当前活动显示的一帧，并把二进制 PPM（P6）输出到标准输出。
 
-它面向脚本，以及计划中的 DSH Wayland 桌面操作插件，作为后者的截图后端。
-PPM 可以交给 FFmpeg 转成 PNG、裁剪或叠加预览标记。
+它面向脚本，以及配套的
+[DSH Wayland 桌面操作](https://github.com/Easylife666666/dsh-wayland-desktop-use)
+插件，作为后者的截图后端。PPM 可以交给 FFmpeg 转成 PNG、裁剪或叠加预览标记。
 
 这个 CLI 本身不包含 libdrmtap，不配置 libdrmtap helper，不做区域裁剪、
 十字准星、PNG 编码，也不注入任何输入。
@@ -41,9 +42,9 @@ sudo apt install build-essential cmake pkg-config
 
 ### FFmpeg
 
-FFmpeg **不是** `drmtap-screenshot` 自身的构建或运行依赖。它由计划中的
-DSH Wayland 插件使用，用来做 PNG 转换、裁剪和预览合成；手动把 PPM 转成
-PNG 也推荐用它：
+FFmpeg **不是** `drmtap-screenshot` 自身的构建或运行依赖。它由配套的
+[DSH Wayland 桌面操作](https://github.com/Easylife666666/dsh-wayland-desktop-use)
+插件使用，用来做 PNG 转换、裁剪和预览合成；手动把 PPM 转成 PNG 也推荐用它：
 
 ```bash
 ffmpeg -hide_banner -loglevel error -i shot.ppm shot.png
@@ -165,13 +166,14 @@ ffmpeg -hide_banner -loglevel error -i shot.ppm shot.png
 
 ## 相关组件
 
-计划中的 DSH Wayland 桌面操作插件预计会使用本命令做截图和预览，并另外
-使用系统安装的 FFmpeg 和 ydotool 做图像转换和输入。这些组件不属于本
-仓库。
+配套的
+[DSH Wayland 桌面操作](https://github.com/Easylife666666/dsh-wayland-desktop-use)
+插件使用本命令做截图和预览。其 README 说明了插件需要的其他运行时工具和
+配置。
 
 ## 许可证
 
 本仓库使用 MIT 许可证，见 [LICENSE](LICENSE)。
 
-第三方组件单独安装，本仓库不内嵌其源码；libdrmtap、FFmpeg、ydotool 的
-许可证说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+第三方组件单独安装，本仓库不内嵌其源码；libdrmtap、FFmpeg 的许可证说明
+见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
